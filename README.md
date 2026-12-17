@@ -1,16 +1,16 @@
 # Orca Teams Desktop
 
-**v0.2.0-preview**　按项目管理 Orca Bot、群聊和工作区。可以跨项目共享助手、指定项目秘书、通过模板建组，以及离线导入已审核的 Bot。
+**v0.2.1-preview**　按项目管理 Orca Bot、群聊和工作区。可以跨项目共享助手、指定项目秘书、通过模板建组，以及离线导入已审核的 Bot。
 
 An independent Windows customization for Orca 1.4.310. This source preview adds project groups, shared assistants, role templates and recent activity times. Build it locally using your own installation.
 
-[下载本版源码](https://github.com/Wasabi198/Orca-Teams-Desktop/archive/refs/tags/v0.2.0-preview.zip) · [MIT 许可](LICENSE) · [上游声明](NOTICE.md) · [验证记录](docs/verification.md) · [离线导入](docs/import-bots.md)
+[下载本版源码](https://github.com/Wasabi198/Orca-Teams-Desktop/archive/refs/tags/v0.2.1-preview.zip) · [MIT 许可](LICENSE) · [上游声明](NOTICE.md) · [验证记录](docs/verification.md) · [离线导入](docs/import-bots.md)
 
 ## 选择性继承与单文件包
 
 - 项目「···」→「新建 Bot」→「继承自」。默认「无」，也可选择已有 Bot，再逐项勾选职责、经验、技能、头像、模型或聊天记录。
-- 右键成员可直接复制，或导出一个 `.orcateam` 文件。顶部「包」支持多成员打包。
-- 将文件拖到目标项目标题，或点「包」选择文件，核对明细后安装。聊天以只读文字存档提供。**包体未加密**，请先检查脚本、私密信息和旧项目规则。
+- 右键成员可直接复制，或导出一个 `.orcateam` 文件。点「新增 Bot」或「新增小组」添加内容。右键本机群聊可直接导出小组包。
+- 将文件拖到 Teams 主窗口或指定项目标题，也可点「包」选择文件，核对明细后安装。聊天以只读文字存档提供。**包体未加密**，请先检查脚本、私密信息和旧项目规则。
 
 [操作说明、支持格式与安装限制](docs/team-pack.md)
 
@@ -104,7 +104,7 @@ python -B test/renderer.py
 python -B test/desktop.py
 ```
 
-[组装脚本](scripts/build.py)检查本机安装及渲染和通知模块的 SHA-256 指纹，将运行文件部署到本地 .local/desktop-v020，在副本内扩展渲染层、增加系统通知状态检查，并同步生成 ASAR 文件清单和分块哈希。存在旧副本时，校验一致的静态文件在两版之间用 NTFS 硬链接共享，不能就地编辑这些文件。独立保存四个有改动的包文件，旧版仍可保留。不会覆盖原版，不包含自动升级配置。此版本依赖指定构建的内部接口。上游改变后应重新确认入口、项目绑定、文件接口和权限并复测。不要在桌面副本运行中重新组装。
+[组装脚本](scripts/build.py)检查本机安装及渲染和通知模块的 SHA-256 指纹，将运行文件部署到本地 .local/desktop-v021，在副本内扩展渲染层、增加系统通知状态检查，并同步生成 ASAR 文件清单和分块哈希。存在旧副本时，校验一致的静态文件在两版之间用 NTFS 硬链接共享，不能就地编辑这些文件。独立保存四个有改动的包文件，旧版仍可保留。不会覆盖原版，不包含自动升级配置。此版本依赖指定构建的内部接口。上游改变后应重新确认入口、项目绑定、文件接口和权限并复测。不要在桌面副本运行中重新组装。
 
 如需临时指定其他团队，请先保存工作、备份资料并完全退出两版 Orca。可以在明确指定资料根路径后运行 `.\scripts\Start-Teams.cmd --existing "<资料根目录>"`。此选项要求已有 profile、home/.orca、Roaming、Local 和 temp，使用原有资料，应用可能写入正常使用状态。独立试用不需要这个选项。
 
