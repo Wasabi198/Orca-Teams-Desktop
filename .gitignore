@@ -13,9 +13,8 @@
 !/scripts/
 !/scripts/*.py
 !/scripts/*.ps1
-!/Start-Teams.cmd
-!/Start-Official.cmd
-!/Start-Test.cmd
+!/scripts/Start-Teams.cmd
+!/scripts/*.cs
 !/docs/
 !/docs/*.md
 !/LICENSE
